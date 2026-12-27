@@ -20,9 +20,14 @@ Compter les accidents ne suffit pas : un département peuplé en a forcément pl
 | Tués pour 100 accidents | 6,24 | 6,13 | 6,25 | 6,29 | 6,23 |
 | Tués par million d'habitants, par an | 49,6 | 47,9 | 48,1 | 49,0 | 48,6 |
 
-- **Le risque ne baisse presque pas** : 49,6 tués par million d'habitants en 2022, 49,0 en 2025.
-- **La gravité change avec le lieu** : 11,3 tués pour 100 accidents hors agglomération, contre 3,2 en agglomération. Les accidents hors agglomération font 37 % des accidents et 68 % des tués.
-- **Les départements les plus touchés sont peu peuplés** : 118 tués par million d'habitants et par an dans le Jura, 113 en Haute-Marne, 104 dans l'Aude.
+Les accidents hors agglomération font 37 % des accidents et 68 % des tués.
+Les cinq départements au-dessus de 100 tués par million d'habitants et par an sont le Jura (118), la Haute-Marne (113), l'Aude (104), les Alpes-de-Haute-Provence (102) et la Haute-Corse (101).
+
+## La conclusion pour l'assureur
+
+- **Constat.** En métropole, le risque ne baisse pas vraiment : 49,6 tués par million d'habitants en 2022, 49,0 en 2025.
+- **Explication.** Un accident est plus de 3 fois plus grave hors agglomération (11,3 tués pour 100 accidents, contre 3,2). Cinq départements dépassent 100 tués par million d'habitants, dont le Jura (118).
+- **Conseil.** Ne pas augmenter le tarif sur ce seul rapport. Comparer d'abord avec les sinistres de l'assureur et les kilomètres parcourus : les petits départements comptent peu de tués.
 
 ## Les données
 

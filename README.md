@@ -37,7 +37,7 @@ Les cinq départements au-dessus de 100 tués par million d'habitants et par an 
 | même source | usagers : 4 fichiers CSV | 504 014 lignes |
 | [Insee, estimations de population](https://www.insee.fr/fr/statistiques/8721456) | habitants par département au 1er janvier : 1 classeur Excel, une feuille par année | 4 feuilles utilisées |
 
-Les données ne sont pas copiées ici : les liens mènent aux fichiers d'origine.
+Les fichiers d'origine ne sont pas copiés ici : les liens y mènent. Le fichier `accidents_route.pbix` contient les données déjà importées.
 
 ## La méthode
 
@@ -64,6 +64,7 @@ Les données ne sont pas copiées ici : les liens mènent aux fichiers d'origine
 
 ## Les fichiers
 
+- `accidents_route.pbix` : le rapport complet (22 Mo), à télécharger puis à ouvrir avec Power BI Desktop, gratuit sous Windows. Il s'ouvre sans rien changer ; pour **actualiser** les données, remplacer d'abord `C:\mon_dossier` dans les requêtes
 - `requetes/` : les requêtes Power Query (remplacer `C:\mon_dossier` par son propre dossier)
 - `mesures/mesures.dax` : la table Calendrier et les mesures
 - `images/synthese.jpg` : la page de synthèse

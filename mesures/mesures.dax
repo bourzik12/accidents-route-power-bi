@@ -1,0 +1,19 @@
+// Table
+Calendrier = ADDCOLUMNS(CALENDAR(DATE(2022,1,1), DATE(2025,12,31)), "Année", YEAR([Date]))
+
+// Mesures
+Nb accidents = COUNTROWS(Accidents)
+
+Tués = CALCULATE(COUNTROWS(Usagers), Usagers[Gravité] = "Tué")
+
+// habitants, additionnés sur les années choisies
+Exposition = SUM(Population[Habitants])
+
+// accidents pour 100 000 habitants, par an
+Fréquence = DIVIDE([Nb accidents], [Exposition]) * 100000
+
+// gravité
+Tués pour 100 accidents = DIVIDE([Tués], [Nb accidents]) * 100
+
+// tués par million d'habitants, par an
+Tués par million = DIVIDE([Tués], [Exposition]) * 1000000

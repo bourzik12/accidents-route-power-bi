@@ -1,0 +1,7 @@
+*.pbix
+donnees/
+*.csv
+*.xlsx
+~$*
+Thumbs.db
+desktop.ini

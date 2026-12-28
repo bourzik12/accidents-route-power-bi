@@ -1,70 +1,86 @@
-# Accidents de la route en France, 2022-2025 : fréquence et gravité
+# Road accidents in France, 2022-2025: frequency and severity
 
-Tableau de bord **Power BI** construit sur les données publiques des accidents corporels et de la population.
-Projet personnel, réalisé en autoformation (M2 Actuariat, Université de Montpellier).
+A **Power BI** dashboard built on French open data: road accidents with casualties, and population.
+Personal project, self-taught (second-year Master's student in Actuarial Science, University of Montpellier).
 
-![Page de synthèse du rapport](images/synthese.jpg)
+![Summary page of the report](images/synthese.jpg)
 
-## La question
+*The report is in French. The labels are translated [below](#reading-the-report).*
 
-Cas d'étude : un assureur auto veut savoir **où** le risque d'accident grave est le plus élevé, et **s'il évolue**.
-Compter les accidents ne suffit pas : un département peuplé en a forcément plus. Il faut rapporter les accidents et les tués à la population.
+## The question
 
-## Les résultats (France métropolitaine)
+Case study: a motor insurer wants to know **where** the risk of a serious accident is highest, and **whether it is changing**.
+Counting accidents is not enough: a department with more people will always have more of them. Accidents and deaths have to be divided by the population.
 
-| | 2022 | 2023 | 2024 | 2025 | 4 ans |
+## The results (mainland France)
+
+| | 2022 | 2023 | 2024 | 2025 | 4 years |
 |---|---:|---:|---:|---:|---:|
-| Accidents corporels | 52 380 | 51 641 | 51 058 | 51 837 | 206 916 |
-| Tués | 3 267 | 3 167 | 3 193 | 3 263 | 12 890 |
-| Accidents pour 100 000 habitants, par an | 79,5 | 78,0 | 76,9 | 77,9 | 78,1 |
-| Tués pour 100 accidents | 6,24 | 6,13 | 6,25 | 6,29 | 6,23 |
-| Tués par million d'habitants, par an | 49,6 | 47,9 | 48,1 | 49,0 | 48,6 |
+| Accidents with casualties | 52,380 | 51,641 | 51,058 | 51,837 | 206,916 |
+| Deaths | 3,267 | 3,167 | 3,193 | 3,263 | 12,890 |
+| Accidents per 100,000 inhabitants, per year | 79.5 | 78.0 | 76.9 | 77.9 | 78.1 |
+| Deaths per 100 accidents | 6.24 | 6.13 | 6.25 | 6.29 | 6.23 |
+| Deaths per million inhabitants, per year | 49.6 | 47.9 | 48.1 | 49.0 | 48.6 |
 
-Les accidents hors agglomération font 37 % des accidents et 68 % des tués.
-Les cinq départements au-dessus de 100 tués par million d'habitants et par an sont le Jura (118), la Haute-Marne (113), l'Aude (104), les Alpes-de-Haute-Provence (102) et la Haute-Corse (101).
+Accidents outside built-up areas are 37% of all accidents but 68% of the deaths.
+Five departments have more than 100 deaths per million inhabitants per year: Jura (118), Haute-Marne (113), Aude (104), Alpes-de-Haute-Provence (102) and Haute-Corse (101).
 
-## La conclusion pour l'assureur
+## The conclusion for the insurer
 
-- **Constat.** En métropole, le risque ne baisse pas vraiment : 49,6 tués par million d'habitants en 2022, 49,0 en 2025.
-- **Explication.** Un accident est plus de 3 fois plus grave hors agglomération (11,3 tués pour 100 accidents, contre 3,2). Cinq départements dépassent 100 tués par million d'habitants, dont le Jura (118).
-- **Conseil.** Ne pas augmenter le tarif sur ce seul rapport. Comparer d'abord avec les sinistres de l'assureur et les kilomètres parcourus : les petits départements comptent peu de tués.
+- **Finding.** In mainland France, the risk is not really falling: 49.6 deaths per million inhabitants in 2022, 49.0 in 2025.
+- **Explanation.** An accident is more than 3 times as deadly outside built-up areas (11.3 deaths per 100 accidents, against 3.2). Five departments have more than 100 deaths per million inhabitants, with Jura first (118).
+- **Recommendation.** Do not raise premiums on this report alone. First compare it with the insurer's own claims and with the distance driven: small departments have few deaths.
 
-## Les données
+## The data
 
-| Source | Contenu | Volume |
+| Source | Content | Size |
 |---|---|---:|
-| [Ministère de l'Intérieur, ONISR](https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025) (Licence Ouverte) | accidents : 4 fichiers CSV | 219 619 lignes |
-| même source | usagers : 4 fichiers CSV | 504 014 lignes |
-| [Insee, estimations de population](https://www.insee.fr/fr/statistiques/8721456) | habitants par département au 1er janvier : 1 classeur Excel, une feuille par année | 4 feuilles utilisées |
+| [French Ministry of the Interior, ONISR](https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025) (French Open Licence, "Licence Ouverte") | accidents: 4 CSV files | 219,619 rows |
+| same source | people involved: 4 CSV files | 504,014 rows |
+| [Insee, population estimates](https://www.insee.fr/fr/statistiques/8721456) | inhabitants per department on 1 January: 1 Excel workbook, one sheet per year | 4 sheets used |
 
-Les fichiers d'origine ne sont pas copiés ici : les liens y mènent. Le fichier `accidents_route.pbix` contient les données déjà importées.
+The original files are not copied here: the links lead to them. The file `accidents_route.pbix` already contains the imported data.
 
-## La méthode
+## The method
 
-1. **Réunir** les fichiers annuels avec Power Query. La colonne d'identifiant n'a pas le même titre tous les ans.
-2. **Nettoyer** : lignes vides, espaces, codes `-1` et `N/A` qui veulent dire « non renseigné », décimales à virgule, dates reconstruites à partir de trois colonnes.
-3. **Traduire les codes** à l'aide de la notice : lieu, moment de la journée, gravité.
-4. **Contrôler** : départements sans population, coordonnées impossibles, accidents peut-être enregistrés deux fois. Les lignes douteuses sont listées, pas effacées.
-5. **Relier** les tables, puis écrire les mesures DAX.
+1. **Combine** the yearly files with Power Query. The identifier column does not have the same name every year.
+2. **Clean**: empty rows, spaces, the codes `-1` and `N/A` that mean "not provided", decimal commas, dates rebuilt from three columns.
+3. **Translate the codes** with the official documentation: area, time of day, severity.
+4. **Check**: departments with no population, impossible coordinates, accidents that may have been recorded twice. Doubtful rows are listed, not deleted.
+5. **Link** the tables, then write the DAX measures.
 
-| Table | Reliée à | Par |
+| Table | Linked to | By |
 |---|---|---|
-| Usagers | Accidents | numéro d'accident |
-| Accidents | Départements | code du département |
-| Accidents | Calendrier | date |
-| Population | Départements | code du département |
-| Population | Calendrier | date |
+| Usagers (people involved) | Accidents | accident number |
+| Accidents | Départements (departments) | department code |
+| Accidents | Calendrier (calendar) | date |
+| Population | Départements (departments) | department code |
+| Population | Calendrier (calendar) | date |
 
-## Les limites
+## The limits
 
-- L'exposition est mesurée par le **nombre d'habitants**, pas par les kilomètres parcourus. Un département traversé par beaucoup de trafic paraît plus risqué.
-- Les petits départements ont **peu de tués** (29 en quatre ans en Lozère) : leur rang peut changer d'une période à l'autre par hasard.
-- Seuls les accidents **corporels** connus des forces de l'ordre sont comptés. Les accidents matériels, très nombreux pour un assureur, n'y sont pas.
-- 1 935 accidents ont eu lieu dans des territoires absents du fichier de l'Insee. Ils ne sont pas dans les taux.
+- Exposure is measured by the **number of inhabitants**, not by the distance driven. A department with a lot of through traffic looks riskier than it is.
+- Small departments have **few deaths** (29 in four years in Lozère): their rank can change from one period to the next by chance.
+- Only accidents **with casualties** known to the police are counted. Damage-only accidents, which are very common for an insurer, are not included.
+- 1,935 accidents took place in territories that are not in the Insee file. They are left out of the rates.
 
-## Les fichiers
+## Reading the report
 
-- `accidents_route.pbix` : le rapport complet (22 Mo), à télécharger puis à ouvrir avec Power BI Desktop, gratuit sous Windows. Il s'ouvre sans rien changer ; pour **actualiser** les données, remplacer d'abord `C:\mon_dossier` dans les requêtes
-- `requetes/` : les requêtes Power Query (remplacer `C:\mon_dossier` par son propre dossier)
-- `mesures/mesures.dax` : la table Calendrier et les mesures
-- `images/synthese.jpg` : la page de synthèse
+| In the report | In English |
+|---|---|
+| Synthèse | Summary |
+| Constat, Explication, Conseil | Finding, Explanation, Recommendation |
+| Fréquence | Accidents per 100,000 inhabitants, per year |
+| Tués pour 100 accidents | Deaths per 100 accidents |
+| Tués par million | Deaths per million inhabitants, per year |
+| Métropole, Outre-mer | Mainland France, Overseas |
+| Hors agglomération, En agglomération | Outside built-up areas, In built-up areas |
+
+Numbers in the report use a decimal comma: 78,1 means 78.1.
+
+## The files
+
+- `accidents_route.pbix`: the full report (22 MB). Download it and open it with Power BI Desktop, free on Windows. It opens as is; to **refresh** the data, first replace `C:\mon_dossier` in the queries
+- `requetes/`: the Power Query queries (replace `C:\mon_dossier` with your own folder)
+- `mesures/mesures.dax`: the calendar table and the measures
+- `images/synthese.jpg`: the summary page
